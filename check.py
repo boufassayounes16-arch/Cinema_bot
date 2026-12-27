@@ -8,7 +8,9 @@ CHAT_ID = os.environ["CHAT_ID"]
 FILE = "seen.json"
 
 html = requests.get(URL, timeout=20, headers={"User-Agent": "Mozilla/5.0"}).text
-soup = BeautifulSoup(html, "html.parser")
+soup = BeautifulSoup(html, "html.parser") 
+print("طول الصفحة:", len(html))
+print("بداية الصفحة:", html[:200])
 
 movies = {}
 for a in soup.select('a[href*="/movie-details/"]'):
