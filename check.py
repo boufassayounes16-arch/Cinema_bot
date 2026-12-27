@@ -62,4 +62,6 @@ elif new_items:
     seen = list(seen_set.union(movies.keys()))
 
 with open(FILE, "w", encoding="utf-8") as f:
-    json.dump(seen, f, ensure_ascii=False, indent=2)
+    json.dump(seen, f, ensure_ascii=False, indent=2) 
+    if any(bad in full_url.lower() for bad in ["play.google.com", "apps.apple.com"]):
+    continue
